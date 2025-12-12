@@ -5,11 +5,15 @@ from typing import Any
 from fastapi import FastAPI, Query, Request, HTTPException
 from fastapi.responses import JSONResponse
 from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles  # <-- ADD THIS
 
 import temperature_store as store
 
 app = FastAPI()
 templates = Jinja2Templates(directory="templates")
+
+# serve /static/*
+app.mount("/static", StaticFiles(directory="static"), name="static")  # <-- ADD THIS
 
 # ------------ UNIT CONFIG ------------
 # Change this to "C" if you want everything displayed in Celsius.
