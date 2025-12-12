@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Virtualenv
+venv/
+.env/
+.venv/
+
+# Local DB
+temperature.db
+
+# Editor / OS clutter
+*.swp
+*.swo
+.DS_Store
+
+# Uvicorn reload files
+*.pid

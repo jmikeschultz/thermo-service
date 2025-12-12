@@ -1,0 +1,17 @@
+[Unit]
+Description=Thermo FastAPI Temperature Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=david
+WorkingDirectory=/home/david/Code/thermo-service
+ExecStart=/home/david/Code/thermo-service/start.sh
+Restart=always
+RestartSec=5
+# Optional: give it some environment hints
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
